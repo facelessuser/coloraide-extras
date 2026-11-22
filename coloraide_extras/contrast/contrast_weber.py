@@ -29,6 +29,6 @@ class ContrastWeber(ColorContrast):
             lum2, lum1 = lum1, lum2
 
         if lum1 == 0:
-            return MAX
+            return MAX if lum2 != 0 else 0
 
         return (lum2 - lum1) / lum1

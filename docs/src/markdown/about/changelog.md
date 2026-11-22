@@ -3,6 +3,10 @@ icon: lucide/scroll-text
 ---
 # Changelog
 
+## 1.13.1
+
+-   **FIX**: Fix case when Weber contrast has two colors that both have zero luminance.
+
 ## 1.13
 
 -   **NEW**: Require ColorAide 8.8.
