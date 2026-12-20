@@ -23,7 +23,7 @@ dynamic = [
 ]
 
 dependencies = [
-    "coloraide>=8.17.3"
+    "coloraide>=8.17.4"
 ]
 
 [project.urls]

@@ -3,8 +3,10 @@ icon: lucide/scroll-text
 ---
 # Changelog
 
-## 1.13.1
+## 1.14
 
+-   **NEW**: Require ColorAide 8.17.4.
+-   **NEW**: Drop Python 3.10 and add support for Python 3.15.
 -   **FIX**: Fix case when Weber contrast has two colors that both have zero luminance.
 
 ## 1.13
