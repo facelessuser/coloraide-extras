@@ -1,5 +1,0 @@
-zensical
-git+https://github.com/facelessuser/pymdown-lexers.git
-pyspelling
-build
-coloraide>=6.0

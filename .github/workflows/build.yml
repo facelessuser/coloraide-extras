@@ -35,10 +35,13 @@ jobs:
         allow-prereleases: true
     - name: Install dependencies
       run: |
-        python -m pip install --upgrade pip setuptools tox coverage
-    - name: Test
+        python -m pip install --upgrade pip setuptools hatch coverage
+    - name: Types
       run: |
-        python -m tox -e py
+        hatch run +py=${{ matrix.python-version }} dev:mypy
+    - name: Tests
+      run: |
+        hatch run +py=${{ matrix.python-version }} dev:tests
     - name: Upload Results
       if: success()
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
@@ -62,10 +65,10 @@ jobs:
         python-version: 3.13
     - name: Install dependencies
       run: |
-        python -m pip install --upgrade pip setuptools tox
+        python -m pip install --upgrade pip setuptools hatch
     - name: Lint
       run: |
-        python -m tox -e lint
+        python -m hatch run +py=${{ matrix.python-version }} dev:lint
 
   documents:
     runs-on: ubuntu-latest
@@ -80,10 +83,10 @@ jobs:
         python-version: 3.13
     - name: Install dependencies
       run: |
-        python -m pip install --upgrade pip setuptools tox build
+        python -m pip install --upgrade pip setuptools hatch build
     - name: Install Aspell
       run: |
         sudo apt-get install aspell aspell-en
     - name: Build documents
       run: |
-        python -m tox -e documents
+        python -m hatch run docs:spellcheck

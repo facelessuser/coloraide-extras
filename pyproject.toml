@@ -9,7 +9,7 @@ name = "coloraide_extras"
 description = "Experimental plugins for ColorAide."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
     { name = "Isaac Muse", email = "Isaac.Muse@gmail.com" },
 ]
@@ -23,7 +23,7 @@ dynamic = [
 ]
 
 dependencies = [
-    "coloraide>=8.8"
+    "coloraide>=8.17.3"
 ]
 
 [project.urls]
@@ -108,35 +108,51 @@ lint.ignore = [
     "RUF100"
 ]
 
-[tool.tox]
-legacy_tox_ini = """
-[tox]
-isolated_build = true
-envlist=
-    py39,py310,py311,py312,py313,py314,
-    lint
+[tool.hatch.envs.dev]
+dependencies = [
+    "pytest",
+    "pytest-cov",
+    "coverage",
+    "mypy",
+    "ruff",
+    "build",
+    "coloraide"
+]
 
-[testenv]
-passenv=LANG
-deps=
-    -rrequirements/test.txt
-commands=
-    {envbindir}/mypy
-    {envbindir}/py.test --cov coloraide_extras --cov-append tests
-    {envbindir}/coverage html -d {envtmpdir}/coverage
-    {envbindir}/coverage xml
-    {envbindir}/coverage report --show-missing
+[tool.hatch.envs.docs]
+dependencies = [
+    "zensical",
+    "markdown",
+    "pymdown-extensions",
+    "zensical-pymdownx @ git+https://github.com/facelessuser/pymdownx-zensical-theme.git",
+    "pymdown_lexers @ git+https://github.com/facelessuser/pymdown-lexers.git",
+    "pyspelling",
+    "build",
+    "python-minifier"
+]
 
-[testenv:lint]
-deps=
-    -r requirements/lint.txt
-commands=
-    "{envbindir}"/ruff check .
+[[tool.hatch.envs.dev.matrix]]
+python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
-[testenv:documents]
-deps=
-    -rrequirements/docs.txt
-commands=
-    {envpython} -m zensical build -f zensical.yml --clean --strict
-    {envbindir}/pyspelling
-"""
+[tool.hatch.envs.dev.scripts]
+types = "mypy"
+tests = "pytest --cov coloraide-extras --cov-append --cov-report term-missing --cov-report xml --cov-report html:.cov tests"
+lint = 'ruff check .'
+
+[tool.hatch.envs.docs.scripts]
+spellcheck = [
+    "python tools/buildwheel.py",
+    "python -m zensical.main build -f zensical.yml --clean --strict; pyspelling -j 8"
+]
+clean = [
+    "python tools/buildwheel.py",
+    "python -m zensical.main build -f zensical.yml --clean"
+]
+serve = [
+    "python tools/buildwheel.py",
+    "python -m zensical.main serve -f zensical.yml"
+]
+build = [
+    "python tools/buildwheel.py",
+    "python -m zensical.main build -f zensical.yml --clean"
+]

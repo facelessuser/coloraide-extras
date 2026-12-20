@@ -8,37 +8,8 @@ copyright: |
 
 docs_dir: docs/src/markdown
 theme:
+  name: zensical_pymdownx
   custom_dir: docs/theme
-  name: material
-  icon:
-    logo: material/book-open-page-variant
-  palette:
-    # Palette toggle for system
-    - media: "(prefers-color-scheme)"
-      toggle:
-        icon: material/brightness-auto
-        name: Switch to light mode
-
-    # Palette toggle for light mode
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: deep purple
-      accent: deep purple
-      toggle:
-        icon: lucide/sun
-        name: Switch to dark mode
-
-    # Palette toggle for dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: deep purple
-      accent: deep purple
-      toggle:
-        icon: lucide/moon
-        name: Switch to light mode
-  font:
-    text: Roboto
-    code: Roboto Mono
   features:
     - navigation.tabs
     - navigation.top
@@ -61,9 +32,6 @@ nav:
       - Color Spaces:
         - colors/index.md
         - CIE 1964 UVW: colors/uvw.md
-      - Color Interpolation:
-        - interpolate/index.md
-        - Spectral: interpolate/spectral.md
       - Color Contrast:
         - contrast/index.md
         - Weber Contrast: contrast/weber.md
@@ -234,19 +202,19 @@ markdown_extensions:
       callouts: true
 
 extra_css:
-  - assets/pymdownx-extras/extra-95634471d6.css
-  - assets/coloraide-extras/extra-9834ec5592.css
-  - https://cdn.jsdelivr.net/npm/ace-builds@1.43.0/css/ace.css
+  - assets/coloraide-extras/extra-acd11adcbf.css
+  - https://cdn.jsdelivr.net/npm/ace-builds@1.45.2/css/ace.css
 extra_javascript:
-  - assets/pymdownx-extras/extra-loader-Ccztcqfq.js
-  - https://cdn.jsdelivr.net/npm/ace-builds@1.43.0/src-min-noconflict/ace.js
-  - https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.min.js
-  - playground-config-ab9c722e.js
-  - https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js
-  - assets/coloraide-extras/extra-notebook-CU9d9Z53.js
+  - https://cdn.jsdelivr.net/npm/ace-builds@1.45.2/src-min-noconflict/ace.js
+  - https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js
+  - playground-config-2960f8a4.js
+  - https://cdn.jsdelivr.net/npm/pyodide@314.0.8/pyodide.min.js
+  - assets/coloraide-extras/extra-notebook-BCdyh5ci.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/facelessuser
+  zensical_pymdownx:
+    sponsor: https://github.com/sponsors/facelessuser
