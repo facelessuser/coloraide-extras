@@ -16,8 +16,8 @@
 > 
 > ^\*^ Range is currently quite arbitrary.
 
-![UVW](../images/uvw-3d.png#only-dark)
-![UVW](../images/uvw-3d-light.png#only-light)
+![UVW](../images/diagrams/uvw-3d.png#only-dark)
+![UVW](../images/diagrams/uvw-3d-light.png#only-light)
 
 //// figure-caption
 The sRGB gamut represented within the UVW color space.
