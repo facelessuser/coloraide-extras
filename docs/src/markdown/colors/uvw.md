@@ -16,16 +16,17 @@
 > 
 > ^\*^ Range is currently quite arbitrary.
 
-![UVW](../images/uvw-3d.png)
+![UVW](../images/uvw-3d.png#only-dark)
+![UVW](../images/uvw-3d-light.png#only-light)
 
 //// figure-caption
 The sRGB gamut represented within the UVW color space.
 ////
 
 > [!note]
-> It is a bit uncertain as to why the 3D model shows a number of values resolving to a black bulb under the shape,
-> but the translation has been compared against some other libraries that have implemented the space, and it seems to
-> align :shrug:.
+> The black bulb under the shape is expected. W* is calculated as `25 * Y ** (1 / 3) - 17`, with Y going from 0 to
+> 100, so it is negative for very dark colors, those with a Y of less than about 0.31. As U* and V* are multiplied by
+> W*, they change sign as well, and these colors end up on the opposite side of the W* axis.
 
 Wyszecki invented the UVW color space in order to be able to calculate color differences without having to hold the
 luminance constant. He defined a lightness index W* by simplifying expressions suggested earlier by Ladd and Pinney,

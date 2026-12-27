@@ -1,0 +1,13 @@
+{
+  "title": "sRGB Gamut Plotted in UVW Color Space",
+  "space": "uvw",
+  "camera": {
+    "azimuth": -60,
+    "elevation": 20
+  },
+  "layers": [
+    {
+      "type": "gamut"
+    }
+  ]
+}
