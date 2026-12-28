@@ -59,10 +59,10 @@ to improve the documentation.
 ### Diagrams
 
 Diagrams of color spaces are generated with [ColorAide Explorer](https://github.com/facelessuser/coloraide-explorer).
-Each one is described by a scene in `docs/scenes`. The images are not kept in the repository, but are drawn in
-`docs/src/markdown/images/diagrams` when the documentation is built, and have the same name as their scene. A second
-image, which ends with `-light`, is shown when the documentation uses its light theme. A Chromium based browser or
-Firefox is needed to draw them.
+Each one is described by a scene in `docs/scenes`, or in a folder in it. The images are not kept in the repository, but
+are drawn in `docs/src/markdown/images/diagrams` when the documentation is built, and have the same name as their scene.
+They are not in folders, so every scene needs a name of its own. A second image, which ends with `-light`, is shown when
+the documentation uses its light theme. A Chromium based browser or Firefox is needed to draw them.
 
 Previewing the documentation draws images that are missing, or that are older than their scene, as small drafts:
 
