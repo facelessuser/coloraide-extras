@@ -3,6 +3,11 @@ icon: lucide/scroll-text
 ---
 # Changelog
 
+## 1.14.1
+
+-   **FIX**: Limit how small the luminance that Weber contrast divides by can get. Colors close to black no longer have more
+    contrast than black, and contrast with black now depends on the other color.
+
 ## 1.14
 
 -   **NEW**: Require ColorAide 8.17.4.

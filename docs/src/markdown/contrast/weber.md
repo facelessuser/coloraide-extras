@@ -10,6 +10,9 @@ $$
 \frac{L_{max} - L_{min}}{L_{min}}
 $$
 
+As this would approach infinity for colors close to black, the luminance that is divided by is never less than 0.00002. This
+is just below the luminance of `#000001`, so the only 8 bit sRGB color that is affected is black itself.
+
 ```py play
 Color('red').contrast('blue', method='weber')
 ```

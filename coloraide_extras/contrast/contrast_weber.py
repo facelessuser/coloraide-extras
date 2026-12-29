@@ -10,7 +10,9 @@ from typing import Any, TYPE_CHECKING
 if TYPE_CHECKING:  # pragma: no cover
     from coloraide import Color
 
-MAX = 50000
+# Lowest luminance to divide by, or contrast goes towards infinity as colors approach black.
+# This is just below the darkest 8 bit sRGB color that isn't black: `#000001`.
+MIN = 2e-5
 
 
 class ContrastWeber(ColorContrast):
@@ -28,7 +30,4 @@ class ContrastWeber(ColorContrast):
         if lum1 > lum2:
             lum2, lum1 = lum1, lum2
 
-        if lum1 == 0:
-            return MAX if lum2 != 0 else 0
-
-        return (lum2 - lum1) / lum1
+        return (lum2 - lum1) / max(lum1, MIN)
